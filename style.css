@@ -1,0 +1,798 @@
+:root {
+    /* White Theme Variables */
+    --bg-color: #f8f9fa;
+    --text-color: #333333;
+    --text-secondary: #666666;
+    --card-bg: #ffffff;
+    --primary-color: #00c3ff;
+    /* Slightly darker Cyan for white bg */
+    --secondary-color: #ff00ff;
+    /* Magenta */
+    --accent-color: #6200ea;
+    /* Purple */
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.1);
+    --border-color: #e9ecef;
+
+    --font-main: 'Outfit', sans-serif;
+    --font-kr: 'Noto Sans KR', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-kr), var(--font-main);
+    overflow-x: hidden;
+    height: 100vh;
+}
+
+/* Common Layout */
+.container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    max-width: 600px;
+    /* Mobile optimized max width */
+    margin: 0 auto;
+    background: var(--bg-color);
+}
+
+/* Main Page Styles */
+.main-page-container {
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    overflow-y: auto;
+    /* Allow scrolling on main page */
+}
+
+.main-header {
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+.logo {
+    font-family: var(--font-main);
+    font-weight: 700;
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    letter-spacing: -1px;
+}
+
+.event-title {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.intro-card {
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 25px;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.intro-card h1 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--text-color);
+    line-height: 1.3;
+}
+
+.exhibition-list h2 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+    padding-left: 0.5rem;
+}
+
+.exhibition-card {
+    display: flex;
+    align-items: center;
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 20px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+.exhibition-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    margin-right: 1.5rem;
+    background: #f0f7ff;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.card-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+    font-weight: 700;
+}
+
+.card-info p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: 1.4;
+}
+
+.card-arrow {
+    margin-left: auto;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+.main-footer {
+    margin-top: auto;
+    padding-top: 2rem;
+    text-align: center;
+    color: #999;
+    font-size: 0.8rem;
+}
+
+/* Noise Cancelling Page (App Mode) */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+    transform: translateY(20px);
+    background: var(--bg-color);
+    /* White bg */
+}
+
+.screen.active {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateY(0);
+    z-index: 10;
+}
+
+/* Back Button */
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 100;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 0.8rem 1.2rem;
+    border-radius: 30px;
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.back-btn:hover {
+    background: #f1f3f5;
+}
+
+/* Typography Updates for White Theme */
+h1.glow-text {
+    font-size: 3.5rem;
+    /* Gradient text still looks good on white if contrast is high enough */
+    background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    /* Removed glow for cleaner look */
+    margin-bottom: 1rem;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+}
+
+h2 {
+    color: var(--text-color);
+}
+
+box-shadow: var(--shadow-soft);
+margin-bottom: 2rem;
+text-align: center;
+}
+
+.intro-card h1 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--text-color);
+    line-height: 1.3;
+}
+
+.exhibition-list h2 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+    padding-left: 0.5rem;
+}
+
+.exhibition-card {
+    display: flex;
+    align-items: center;
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 20px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+.exhibition-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    margin-right: 1.5rem;
+    background: #f0f7ff;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.card-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+    font-weight: 700;
+}
+
+.card-info p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: 1.4;
+}
+
+.card-arrow {
+    margin-left: auto;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+.main-footer {
+    margin-top: auto;
+    padding-top: 2rem;
+    text-align: center;
+    color: #999;
+    font-size: 0.8rem;
+}
+
+/* Noise Cancelling Page (App Mode) */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+    transform: translateY(20px);
+    background: var(--bg-color);
+    /* White bg */
+}
+
+.screen.active {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateY(0);
+    z-index: 10;
+}
+
+/* Back Button */
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 100;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 0.8rem 1.2rem;
+    border-radius: 30px;
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.back-btn:hover {
+    background: #f1f3f5;
+}
+
+/* Typography Updates for White Theme */
+h1.glow-text {
+    font-size: 3.5rem;
+    /* Gradient text still looks good on white if contrast is high enough */
+    background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    /* Removed glow for cleaner look */
+    margin-bottom: 1rem;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+}
+
+h2 {
+    color: var(--text-color);
+}
+
+p {
+    color: var(--text-secondary);
+}
+
+.highlight {
+    color: var(--accent-color);
+}
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+    color: white;
+    box-shadow: 0 5px 15px rgba(0, 195, 255, 0.3);
+}
+
+.btn-secondary {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    background: transparent;
+}
+
+.btn-secondary:hover {
+    background: rgba(0, 195, 255, 0.1);
+}
+
+/* Visual Demos & Images */
+.img-container {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto 2rem;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--border-color);
+}
+
+.edu-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Canvas Container */
+.visualizer-container {
+    background: #ffffff;
+    border: 2px solid var(--border-color);
+    box-shadow: var(--shadow-soft);
+    border-radius: 20px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    height: 200px;
+}
+
+/* Controls */
+.btn-icon {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    box-shadow: var(--shadow-soft);
+    transition: all 0.2s;
+}
+
+.btn-icon:not(:disabled):hover {
+    background: #f0f7ff;
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.btn-small {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.btn-small:hover {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+    background: #f0f7ff;
+}
+
+/* Pretty Typography & Spacing */
+h1.glow-text {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.content {
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+}
+
+p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    word-break: keep-all;
+    /* Better Korean wrapping */
+}
+
+/* Animation for buttons */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 195, 255, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(0, 195, 255, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 195, 255, 0);
+    }
+}
+
+.btn-primary {
+    animation: pulse 2s infinite;
+}
+
+/* Remove old visual demos if unused, or keep as backup */
+.visual-demo {
+    display: none;
+}
+
+/* Interference Demo Animation */
+#interference-demo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+
+.wave-original,
+.wave-inverted,
+.wave-result {
+    width: 80%;
+    height: 2px;
+    background: #ddd;
+    position: relative;
+    margin: 0 auto;
+}
+
+.wave-original::after {
+    content: '원본';
+    position: absolute;
+    left: -40px;
+    top: -8px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.wave-inverted::after {
+    content: '반대';
+    position: absolute;
+    left: -40px;
+    top: -8px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.wave-result::after {
+    content: '결과';
+    position: absolute;
+    left: -40px;
+    top: -8px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* Simple CSS animation for the concept */
+.wave-original {
+    background: var(--primary-color);
+}
+
+.wave-inverted {
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    /* Removed glow for cleaner look */
+    margin-bottom: 1rem;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+}
+
+h2 {
+    color: var(--text-color);
+}
+
+p {
+    color: var(--text-secondary);
+}
+
+.highlight {
+    color: var(--accent-color);
+}
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+    color: white;
+    box-shadow: 0 5px 15px rgba(0, 195, 255, 0.3);
+}
+
+.btn-secondary {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    background: transparent;
+}
+
+.btn-secondary:hover {
+    background: rgba(0, 195, 255, 0.1);
+}
+
+/* Visual Demos & Images */
+.img-container {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto 2rem;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--border-color);
+}
+
+.edu-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Canvas Container */
+.visualizer-container {
+    background: #ffffff;
+    border: 2px solid var(--border-color);
+    box-shadow: var(--shadow-soft);
+    border-radius: 20px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    height: 200px;
+}
+
+/* Controls */
+.btn-icon {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    box-shadow: var(--shadow-soft);
+    transition: all 0.2s;
+}
+
+.btn-icon:not(:disabled):hover {
+    background: #f0f7ff;
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.btn-small {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.btn-small:hover {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+    background: #f0f7ff;
+}
+
+/* Pretty Typography & Spacing */
+h1.glow-text {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.content {
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+}
+
+p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    word-break: keep-all;
+    /* Better Korean wrapping */
+}
+
+/* Animation for buttons */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 195, 255, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(0, 195, 255, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 195, 255, 0);
+    }
+}
+
+.btn-primary {
+    animation: pulse 2s infinite;
+}
+
+/* Remove old visual demos if unused, or keep as backup */
+.visual-demo {
+    display: none;
+}
+
+/* Interference Demo Animation */
+#interference-demo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+
+.wave-original,
+.wave-inverted,
+.wave-result {
+    width: 80%;
+    height: 2px;
+    background: #ddd;
+    position: relative;
+    margin: 0 auto;
+}
+
+.wave-original::after {
+    content: '원본';
+    position: absolute;
+    left: -40px;
+    top: -8px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.wave-inverted::after {
+    content: '반대';
+    position: absolute;
+    left: -40px;
+    top: -8px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.wave-result::after {
+    content: '결과';
+    position: absolute;
+    left: -40px;
+    top: -8px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* Simple CSS animation for the concept */
+.wave-original {
+    background: var(--primary-color);
+}
+
+.wave-inverted {
+    background: var(--secondary-color);
+}
+
+.wave-result {
+    background: #ccc;
+
+    /* Interactive Wave Diagram */
+    .interactive-wave-container {
+        position: relative;
+        width: 100%;
+        max-width: 500px;
+        margin: 0 auto 2rem;
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: var(--shadow-soft);
+        border: 1px solid var(--border-color);
+        padding: 1rem;
+    }
+
+    canvas#wave-explanation-canvas {
+        width: 100%;
+        height: auto;
+        cursor: pointer;
+    }
+
+    .explanation-box {
+        margin-top: 1rem;
+        padding: 1rem;
+        background: #f8f9fa;
+        border-radius: 10px;
+        color: var(--text-color);
+        font-weight: bold;
+        min-height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--border-color);
+        transition: all 0.3s;
+    }
+
+    .explanation-box.active {
+        background: #e3f2fd;
+        color: var(--primary-color);
+        border-color: var(--primary-color);
+    }
+
+    border-style: dashed;
+}

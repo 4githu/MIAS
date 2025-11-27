@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>노이즈 캔슬링 체험전</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Noto+Sans+KR:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Back Button -->
+        <a href="index.html" class="back-btn">← 메인으로</a>
+
+        <!-- Hero Section -->
+        <section id="hero" class="screen active">
+            <div class="content">
+                <h1 class="glow-text">NOISE<br>CANCELLING</h1>
+                <p class="subtitle">소리의 비밀을 밝히다</p>
+                <p>이어폰이 주변 소음을 없애는 마법,<br>그 원리는 무엇일까요?</p>
+                <button class="btn-primary" onclick="scrollToSection('learn-sound')">체험 시작하기</button>
+            </div>
+        </section>
+
+        <!-- Learn: Sound & Waves -->
+        <section id="learn-sound" class="screen">
+            <div class="content">
+                <h2>소리는 <span class="highlight">파동</span>입니다</h2>
+
+                <!-- Interactive Wave Diagram -->
+                <div class="interactive-wave-container">
+                    <canvas id="wave-explanation-canvas" width="500" height="300"></canvas>
+                    <div id="wave-explanation-text" class="explanation-box">
+                        그래프의 글씨를 클릭해보세요!
+                    </div>
+                </div>
+
+                <p>잔잔한 호수에 돌을 던지면 물결이 퍼져나가듯,<br>소리도 공기를 타고 물결처럼 퍼져나갑니다.</p>
+                <p>이 물결의 높이(진폭)가 클수록 큰 소리가,<br>물결의 간격(주파수)이 좁을수록 높은 소리가 납니다.</p>
+                <button class="btn-secondary" onclick="scrollToSection('learn-nc')">다음: 노이즈 캔슬링 원리</button>
+            </div>
+        </section>
+
+        <!-- Learn: Noise Cancelling Principle -->
+        <section id="learn-nc" class="screen">
+            <div class="content">
+                <h2><span class="highlight">상쇄 간섭</span>의 원리</h2>
+                <div class="img-container">
+                    <img src="licensed-image.jpeg" alt="노이즈 캔슬링 원리 설명" class="edu-img">
+                </div>
+                <p>수학에서 <strong>+1</strong>과 <strong>-1</strong>을 더하면 <strong>0</strong>이 되죠?</p>
+                <p>소리도 똑같습니다. 소음(파동)이 들어올 때,<br>그것과 정반대 모양의 파동을 쏘면<br>서로 부딪혀 사라지게 됩니다.</p>
+
+                <p class="caption">이것이 바로 <strong>액티브 노이즈 캔슬링(ANC)</strong> 기술입니다.</p>
+                <button class="btn-primary" onclick="scrollToSection('experience')">직접 체험해보기</button>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="screen">
+            <div class="content">
+                <h2>노이즈 캔슬링 실험실</h2>
+                <div class="visualizer-container">
+                    <canvas id="audio-visualizer"></canvas>
+                </div>
+
+                <div class="controls">
+                    <div class="control-group">
+                        <button id="btn-record" class="btn-icon">🎤<br>녹음</button>
+                        <button id="btn-stop" class="btn-icon" disabled>⏹️<br>정지</button>
+                    </div>
+
+                    <div class="control-group hidden" id="playback-controls">
+                        <button id="btn-play-original" class="btn-small">원본 소리</button>
+                        <button id="btn-play-inverted" class="btn-small">반대 파동</button>
+                    </div>
+
+                    <button id="btn-cancel-noise" class="btn-main hidden">
+                        <span class="icon">🔇</span>
+                        <span class="text">노이즈 캔슬링 실행!</span>
+                    </button>
+                </div>
+
+                <div id="status-message" class="status-text">녹음 버튼을 눌러 소리를 담아보세요.</div>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
